@@ -53,4 +53,22 @@ enum ImageDecoder {
 
         return UIImage(cgImage: cgImage)
     }
+
+    /// Возвращает стоимость изображения в байтах декодированного битмапа.
+    ///
+    /// Стоимость считается как `bytesPerRow`, умноженный на высоту.
+    /// Выравнивание строки входит в сумму. Передавайте результат в
+    /// ``MemoryCache/set(_:for:cost:)``.
+    ///
+    /// - Parameter image: Изображение, для которого считается стоимость.
+    /// - Returns: Число байт буфера `cgImage`. Если у `image` нет
+    ///   `cgImage`, возвращает `1`, чтобы запись всё же занимала место
+    ///   в лимите стоимости.
+    static func cost(of image: UIImage) -> Int {
+        guard let cgImage = image.cgImage else {
+            return 1
+        }
+
+        return cgImage.bytesPerRow * cgImage.height
+    }
 }
